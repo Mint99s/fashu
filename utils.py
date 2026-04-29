@@ -31,7 +31,30 @@ def create_placeholder_image(size, color=(100, 100, 100)):
 
 def draw_text(surface, text, size, x, y, color=WHITE, font_name=None, center=False, shadow=True):
     """在表面上绘制文本（带阴影效果）"""
-    font = pygame.font.Font(font_name, size)
+    try:
+        if font_name:
+            font = pygame.font.Font(font_name, size)
+        else:
+            chinese_fonts = [
+                "simhei", "msyh", "simsun", "simkai", 
+                "Microsoft YaHei", "SimHei", "SimSun",
+                "NSimSun", "FangSong", "KaiTi", "MingLiU"
+            ]
+            font = None
+            for font_family in chinese_fonts:
+                try:
+                    font = pygame.font.SysFont(font_family, size)
+                    if font:
+                        test_text = font.render("测试", True, (255, 255, 255))
+                        if test_text.get_width() > 0:
+                            break
+                except:
+                    continue
+            
+            if font is None:
+                font = pygame.font.Font(None, size)
+    except:
+        font = pygame.font.Font(None, size)
     
     # 绘制阴影
     if shadow:

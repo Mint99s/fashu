@@ -216,8 +216,9 @@ class Game:
         for monster in self.monster_manager.get_all_monsters():
             if monster.can_attack(player_pos):
                 # 怪物攻击玩家
-                self.player.take_damage(monster.damage)
-                monster.last_attack_time = pygame.time.get_ticks()
+                if self.player.take_damage(monster.damage):
+                    # 只有真正造成伤害时才设置冷却
+                    monster.last_attack_time = pygame.time.get_ticks()
                 
     def _render(self):
         """渲染游戏"""
