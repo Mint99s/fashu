@@ -321,11 +321,11 @@ class Game:
             element_symbols = []
             for elem in elements:
                 if elem == ELEMENT_FIRE:
-                    element_symbols.append("🔥")
+                    element_symbols.append("[火]")
                 elif elem == ELEMENT_ICE:
-                    element_symbols.append("❄️")
+                    element_symbols.append("[冰]")
                 elif elem == ELEMENT_THUNDER:
-                    element_symbols.append("⚡")
+                    element_symbols.append("[雷]")
                     
             element_text = "+".join(element_symbols)
             
@@ -373,7 +373,7 @@ class Game:
         self.screen.blit(overlay, (0, 0))
         
         # 胜利文本
-        draw_text(self.screen, "🎉 胜利! 🎉", 72, SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 100, YELLOW, center=True)
+        draw_text(self.screen, "★ 胜利! ★", 72, SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 100, YELLOW, center=True)
         draw_text(self.screen, "恭喜你击败了所有敌人!", 32, SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 30, GREEN, center=True)
         
         # 完成所有波次

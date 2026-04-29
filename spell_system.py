@@ -117,16 +117,24 @@ class SpellProjectile:
     def _create_particles(self):
         """创建粒子效果"""
         # 根据元素创建不同颜色的粒子
+        # 限制粒子数量以优化性能
+        element_count = len(self.elements)
+        
+        # 单元素技能：2个粒子
+        # 双元素技能：每个元素1个粒子（共2个）
+        # 三元素技能：每个元素1个粒子（共3个）- 比原来减少很多
+        particles_per_element = 1 if element_count >= 2 else 2
+        
         for element in self.elements:
             color = ELEMENT_COLORS.get(element, WHITE)
-            for _ in range(3):
+            for _ in range(particles_per_element):
                 particle = {
                     "x": self.x,
                     "y": self.y,
                     "dx": (random() - 0.5) * 4,
                     "dy": (random() - 0.5) * 4,
-                    "life": 20,
-                    "max_life": 20,
+                    "life": 15,  # 缩短粒子寿命
+                    "max_life": 15,
                     "color": color,
                     "size": 3
                 }
@@ -166,6 +174,9 @@ class SpellProjectile:
         
     def _update_particles(self):
         """更新粒子效果"""
+        # 最大粒子数量限制
+        MAX_PARTICLES = 12  # 大幅减少最大粒子数量
+        
         for particle in self.particles[:]:
             particle["x"] += particle["dx"]
             particle["y"] += particle["dy"]
@@ -174,15 +185,16 @@ class SpellProjectile:
             if particle["life"] <= 0:
                 self.particles.remove(particle)
             else:
-                # 添加新粒子
-                if random() < 0.3:
+                # 大幅降低新粒子生成频率（从30%降到5%）
+                # 并且检查粒子数量限制
+                if len(self.particles) < MAX_PARTICLES and random() < 0.05:
                     new_particle = {
                         "x": self.x,
                         "y": self.y,
-                        "dx": (random() - 0.5) * 3,
-                        "dy": (random() - 0.5) * 3,
-                        "life": 15,
-                        "max_life": 15,
+                        "dx": (random() - 0.5) * 2,  # 降低速度
+                        "dy": (random() - 0.5) * 2,
+                        "life": 10,  # 缩短寿命
+                        "max_life": 10,
                         "color": particle["color"],
                         "size": 2
                     }
